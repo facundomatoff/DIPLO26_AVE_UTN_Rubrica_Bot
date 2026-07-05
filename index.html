@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluador Académico Inteligente - Gemini (PoC)</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f1f5f9; color: #1e293b; margin: 0; padding: 20px; }
+        .container { max-width: 850px; margin: 0 auto; background: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h1 { text-align: center; color: #0f172a; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #64748b; margin-bottom: 25px; font-size: 14px; }
+        .box { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 6px; margin-bottom: 20px; }
+        .alert-box { background: #eff6ff; border-left: 4px solid #3b82f6; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; font-size: 14px; }
+        input[type="password"], textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        textarea { height: 130px; resize: vertical; }
+        .file-zone { border: 2px dashed #cbd5e1; padding: 15px; text-align: center; background: #fff; border-radius: 4px; margin-bottom: 10px; }
+        .file-btn { background: #64748b; color: white; padding: 6px 12px; border-radius: 4px; cursor: pointer; display: inline-block; font-size: 13px; }
+        #fileInput { display: none; }
+        .status { font-size: 12px; color: #475569; margin-top: 5px; font-style: italic; }
+        button#btnEvaluar { width: 100%; padding: 15px; background: #2563eb; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        button#btnEvaluar:hover { background: #1d4ed8; }
+        button#btnEvaluar:disabled { background: #94a3b8; cursor: not-allowed; }
+        .hidden { display: none; }
+        #resultadoTexto { white-space: pre-wrap; background: #fff; padding: 20px; border-radius: 4px; font-size: 14px; line-height: 1.6; border: 1px solid #e2e8f0; border-left: 4px solid #10b981; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <h1>BOT Evaluador de Trabajos Prácticos</h1>
+    <p class="subtitle">Cátedra Inteligencia Artifical 5to Año</p>
+    <p><strong>BOT evaluador de trabajos prácticos con Rúbricas usando Google Gemini</strong></p>
+    <div class="box">
+    <label>📄 <strong>Trabajo Práctivo:</strong> Implementación de Red Neuronal MLP para clasificación de Patrones MNIST.</label>
+    <p>El trabajo práctico debe contener los siguientes apartados:</p>
+        <ul>
+            <li>Introducción.</li>
+            <li>Descripción del/los algoritmo/s de desarrollado/s.</li>
+            <li>Descripción de la solución implementada (explicando los problemas encontrados).</li>
+            <li>Simulaciones realizadas y resultados obtenidos.</li>
+            <li>Conclusiones.</li>
+            <li>Referencias.</li>
+        </ul>
+        
+    </div>
+
+    <!-- Configuración de Seguridad para el Evaluador -->
+    <div class="box alert-box">
+        <label for="apiKey">🔑 API Key Temporal de Google AI Studio (Enviada por Email):</label>
+        <input type="password" id="apiKey" placeholder="Introduce la clave AIzaSyxxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+        <p style="margin: 5px 0 0 0; font-size: 12px; color: #1e40af;">Esta clave temporal se procesa de forma segura en su navegador y no se almacena en ningún servidor.</p>
+    </div>
+
+    <!-- Componente de Carga de PDFs -->
+    <div class="box">
+        <label>📄 Carga del Trabajo Práctico del Alumno:</label>
+        <div class="file-zone">
+            <label for="fileInput" class="file-btn">📁 Seleccionar Archivo PDF</label>
+            <input type="file" id="fileInput" accept=".pdf">
+            <div id="fileStatus" class="status">Ningún archivo seleccionado (Cargue el PDF digital del alumno)</div>
+        </div>
+        <textarea id="trabajoEstudiante" placeholder="El texto extraído del PDF aparecerá aquí automáticamente para su revisión..."></textarea>
+    </div>
+
+    <!-- Definición de la Rúbrica -->
+    <div class="box">
+        <label for="rubrica">📊 Criterios de la Rúbrica Académica:</label>
+        <textarea id="rubrica">CRITERIOS DE EVALUACIÓN (Escala de 1 a 10 puntos):
+1. Comprensión del Tema (Hasta 4 puntos): Demuestra dominio conceptual, uso correcto de términos y profundidad en el análisis.
+2. Argumentación y Estructura (Hasta 4 puntos): Presenta una introducción clara, desarrollo hilado de ideas y conclusiones sólidas respaldadas por el texto.
+3. Redacción y Ortografía (Hasta 2 puntos): El texto es fluido, utiliza conectores adecuados y no presenta errores gramaticales u ortográficos.</textarea>
+    </div>
+
+    <button id="btnEvaluar">⚡ Ejecutar Agente de Evaluación con Gemini</button>
+
+    <!-- Sección de Feedback -->
+    <div id="resultadoSeccion" class="box hidden" style="margin-top: 20px;">
+        <h3 style="color: #065f46; margin-top: 0;">📋 Retroalimentación y Calificación Generada por la IA</h3>
+        <div id="resultadoTexto"></div>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
