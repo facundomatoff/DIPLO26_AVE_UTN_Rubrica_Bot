@@ -1,4 +1,4 @@
-# DIPLO26_AVE_UTN_Rubrica_Bot
+# BOT Evaluador de Trabajos Prácticos
 Evaluador de Rúbrica mediante IA utilizando un Bot
 
 # PoC: Agente Evaluador Académico Inteligente con Gemini
