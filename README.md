@@ -3,7 +3,7 @@ Evaluador de Rúbrica mediante IA utilizando un Bot
 
 # PoC: Agente Evaluador Académico Inteligente con Gemini
 
-Este repositorio contiene la entrega final para el cumplimiento de las **Actividades 1 y 2** de la Diplomatura. Consiste en una Prueba de Concepto (PoC) que materializa un **Agente de Evaluación Educativa** basado en Inteligencia Artificial Generativa.
+Este repositorio contiene la entrega final para el cumplimiento de las **Actividades 1 y 2** del **Módulo 2** de la **Diplomatura IAG AVE de UTN**. Consiste en una Prueba de Concepto (PoC) que materializa un **Agente de Evaluación Educativa** basado en Inteligencia Artificial Generativa.
 
 La aplicación permite a un docente introducir una rúbrica analítica en formato texto, cargar el trabajo práctico de un alumno en formato digital (PDF), extraer su contenido y procesarlo mediante un modelo de lenguaje de última generación para obtener una retroalimentación formativa y una calificación justificada.
 
