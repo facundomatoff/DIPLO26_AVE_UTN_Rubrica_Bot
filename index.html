@@ -23,7 +23,41 @@
         button#btnEvaluar:disabled { background: #94a3b8; cursor: not-allowed; }
         .hidden { display: none; }
         #resultadoTexto { white-space: pre-wrap; background: #fff; padding: 20px; border-radius: 4px; font-size: 14px; line-height: 1.6; border: 1px solid #e2e8f0; border-left: 4px solid #10b981; }
+    /* Estilos para el markdown renderizado */
+#resultadoTexto h1, #resultadoTexto h2, #resultadoTexto h3 {
+    color: #065f46;
+    margin-top: 16px;
+}
+#resultadoTexto table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+}
+#resultadoTexto th {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 10px 12px;
+    text-align: left;
+    border: 1px solid #a7f3d0;
+}
+#resultadoTexto td {
+    padding: 8px 12px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+}
+#resultadoTexto tr:nth-child(even) td {
+    background: #f8fafc;
+}
+#resultadoTexto strong {
+    color: #0f172a;
+}
     </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+    <!-- KaTeX para renderizado de fórmulas LaTeX -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>    
 </head>
 <body>
 
@@ -64,13 +98,24 @@
         <textarea id="trabajoEstudiante" placeholder="El texto extraído del PDF aparecerá aquí automáticamente para su revisión..."></textarea>
     </div>
 
+    <!-- Prompt del Agente (BOT) -->
+    <div class="box">
+        <label for="promptSistema">🤖 Prompt del Agente (BOT):</label>
+        <textarea id="promptSistema" placeholder="Ingrese el prompt para el agente de evaluación...">Eres un profesor universitario, experto en evaluación educativa y pedagogía formativa. 
+Tu tarea es corregir y calificar el trabajo práctico de un estudiante utilizando exclusivamente la rúbrica provista.
+Debes expresarte con un tono formal, empático, constructivo y sumamente riguroso, simulando que tú mismo has corregido el examen a mano.
+**INSTRUCCIONES:**
+Presenta tu evaluación de manera clara respetando obligatoriamente la estructura definida en la [RUBRICA]:
+1. Analiza la tabla de evaluación de la **RUBRICA**
+2. Utiliza la escala de evaluación y feedback de la **RUBRICA**
+3. Analiza la **Plantilla de salida** de la **RUBRICA**
+4. Retorna un resultado según indicado por **Salida final obligatoria**</textarea>
+    </div>
+    
     <!-- Definición de la Rúbrica -->
     <div class="box">
         <label for="rubrica">📊 Criterios de la Rúbrica Académica:</label>
-        <textarea id="rubrica">CRITERIOS DE EVALUACIÓN (Escala de 1 a 10 puntos):
-1. Comprensión del Tema (Hasta 4 puntos): Demuestra dominio conceptual, uso correcto de términos y profundidad en el análisis.
-2. Argumentación y Estructura (Hasta 4 puntos): Presenta una introducción clara, desarrollo hilado de ideas y conclusiones sólidas respaldadas por el texto.
-3. Redacción y Ortografía (Hasta 2 puntos): El texto es fluido, utiliza conectores adecuados y no presenta errores gramaticales u ortográficos.</textarea>
+        <textarea id="rubrica" placeholder="Ingrese los criterios de la rúbrica de evaluación..."></textarea>
     </div>
 
     <button id="btnEvaluar">⚡ Ejecutar Agente de Evaluación con Gemini</button>
